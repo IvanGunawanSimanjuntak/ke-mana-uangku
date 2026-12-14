@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #f8f7f4;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-hover: #eae7df;
+  --border-soft: #e6e2d8;
+  --border-strong: #d5cfc2;
+  --text-primary: #1c211e;
+  --text-secondary: #5c635e;
+  --text-muted: #848a85;
+  --accent: #157a5e;
+  --accent-hover: #10634c;
+  --accent-soft: #e7f4ef;
+  --income: #15803d;
+  --income-soft: #e8f7ee;
+  --expense: #c94a38;
+  --expense-soft: #fdeeed;
+}
+
+.dark {
+  --bg-page: #131614;
+  --bg-card: #1b1f1c;
+  --bg-subtle: #242925;
+  --bg-hover: #2d332e;
+  --border-soft: #2b312d;
+  --border-strong: #3a423c;
+  --text-primary: #f0f2ef;
+  --text-secondary: #b0b7b2;
+  --text-muted: #7d857f;
+  --accent: #2ba37f;
+  --accent-hover: #36b991;
+  --accent-soft: #17332a;
+  --income: #4ade80;
+  --income-soft: #153121;
+  --expense: #f27463;
+  --expense-soft: #381e1c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft, unobtrusive scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }
